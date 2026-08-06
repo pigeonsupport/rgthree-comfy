@@ -323,9 +323,11 @@
           width: 100%;
           bottom: 0;
           padding: 12px;
+          box-sizing: border-box;
           font-size: 12px;
           background: rgba(0,0,0,0.85);
           opacity: 0;
+          pointer-events: none;
           transform: translateY(50px);
           transition: all 0.25s ease-in-out;
 
@@ -367,10 +369,19 @@
             }
           }
         }
+
+        &.-video figcaption {
+          top: 0;
+          bottom: auto;
+          max-height: calc(100% - 48px);
+          overflow-y: auto;
+          transform: translateY(-50px);
+        }
       }
 
       &:hover figure figcaption {
         opacity: 1;
+        pointer-events: auto;
         transform: translateY(0px);
       }
 

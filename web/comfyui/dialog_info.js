@@ -193,7 +193,7 @@ class RgthreeInfoDialog extends RgthreeDialog {
 
       <ul class="rgthree-info-images">${(_0 = (_z = info.images) === null || _z === void 0 ? void 0 : _z.map((img) => `
         <li>
-          <figure>${img.type === 'video'
+          <figure class="${img.type === "video" ? "-video" : ""}">${img.type === 'video'
             ? `<video src="${img.url}" controls loop preload="metadata"${videoPlaybackAttributes}></video>`
             : `<img src="${img.url}" />`}
             <figcaption><!--

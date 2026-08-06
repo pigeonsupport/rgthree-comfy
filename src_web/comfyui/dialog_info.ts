@@ -318,7 +318,7 @@ abstract class RgthreeInfoDialog extends RgthreeDialog {
           ?.map(
             (img) => `
         <li>
-          <figure>${
+          <figure class="${img.type === "video" ? "-video" : ""}">${
             img.type === 'video'
               ? `<video src="${img.url}" controls loop preload="metadata"${videoPlaybackAttributes}></video>`
               : `<img src="${img.url}" />`
