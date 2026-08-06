@@ -57,7 +57,11 @@
       }
     },
     "power_lora_loader": {
-      "show_info_badge": true
+      "show_info_badge": true,
+      "info_dialog": {
+        "autoplay_videos": true,
+        "mute_videos": true
+      }
     }
   },
   "announcements": {

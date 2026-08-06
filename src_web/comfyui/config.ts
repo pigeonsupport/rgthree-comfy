@@ -152,6 +152,19 @@ const CONFIGURABLE: { [key: string]: ConfigurationSchema[] } = {
       label: "Show info badge/button",
       description: "Show an info badge/button on each lora row to signal and open lora details.",
     },
+    {
+      key: "nodes.power_lora_loader.info_dialog.autoplay_videos",
+      type: ConfigType.BOOLEAN,
+      label: "Autoplay videos in the info dialog",
+      description:
+        "Automatically play videos when opening Lora details. Browsers may block autoplay when videos are not muted.",
+    },
+    {
+      key: "nodes.power_lora_loader.info_dialog.mute_videos",
+      type: ConfigType.BOOLEAN,
+      label: "Mute info dialog videos by default",
+      description: "Start videos muted. They can still be unmuted with the video controls.",
+    },
   ],
   advanced: [
     {

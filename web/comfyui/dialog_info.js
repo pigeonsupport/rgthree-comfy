@@ -5,6 +5,7 @@ import { CHECKPOINT_INFO_SERVICE, LORA_INFO_SERVICE } from "../../rgthree/common
 import { rgthree } from "./rgthree.js";
 import { MenuButton } from "../../rgthree/common/menu.js";
 import { generateId, injectCss } from "../../rgthree/common/shared_utils.js";
+import { SERVICE as CONFIG_SERVICE } from "./services/config_service.js";
 class RgthreeInfoDialog extends RgthreeDialog {
     constructor(file) {
         const dialogOptions = {
@@ -142,6 +143,9 @@ class RgthreeInfoDialog extends RgthreeDialog {
         var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
         const info = this.modelInfo || {};
         const civitaiLink = (_a = info.links) === null || _a === void 0 ? void 0 : _a.find((i) => i.includes("civitai.com/models"));
+        const autoplayVideos = CONFIG_SERVICE.getConfigValue("nodes.power_lora_loader.info_dialog.autoplay_videos", true);
+        const muteVideos = CONFIG_SERVICE.getConfigValue("nodes.power_lora_loader.info_dialog.mute_videos", true);
+        const videoPlaybackAttributes = `${autoplayVideos ? " autoplay" : ""}${muteVideos ? " muted" : ""}`;
         const html = `
       <ul class="rgthree-info-area">
         <li title="Type" class="rgthree-info-tag -type -type-${(info.type || "").toLowerCase()}"><span>${info.type || ""}</span></li>
@@ -190,7 +194,7 @@ class RgthreeInfoDialog extends RgthreeDialog {
       <ul class="rgthree-info-images">${(_0 = (_z = info.images) === null || _z === void 0 ? void 0 : _z.map((img) => `
         <li>
           <figure>${img.type === 'video'
-            ? `<video src="${img.url}" autoplay loop></video>`
+            ? `<video src="${img.url}" controls loop preload="metadata"${videoPlaybackAttributes}></video>`
             : `<img src="${img.url}" />`}
             <figcaption><!--
               -->${imgInfoField("", img.civitaiUrl

@@ -21,6 +21,7 @@ import {rgthree} from "./rgthree.js";
 import {MenuButton} from "rgthree/common/menu.js";
 import {generateId, injectCss} from "rgthree/common/shared_utils.js";
 import {rgthreeApi} from "rgthree/common/rgthree_api.js";
+import {SERVICE as CONFIG_SERVICE} from "./services/config_service.js";
 
 /**
  * A dialog that displays information about a model/lora/etc.
@@ -187,6 +188,17 @@ abstract class RgthreeInfoDialog extends RgthreeDialog {
   private getInfoContent() {
     const info = this.modelInfo || {};
     const civitaiLink = info.links?.find((i) => i.includes("civitai.com/models"));
+    const autoplayVideos = CONFIG_SERVICE.getConfigValue(
+      "nodes.power_lora_loader.info_dialog.autoplay_videos",
+      true,
+    );
+    const muteVideos = CONFIG_SERVICE.getConfigValue(
+      "nodes.power_lora_loader.info_dialog.mute_videos",
+      true,
+    );
+    const videoPlaybackAttributes = `${autoplayVideos ? " autoplay" : ""}${
+      muteVideos ? " muted" : ""
+    }`;
     const html = `
       <ul class="rgthree-info-area">
         <li title="Type" class="rgthree-info-tag -type -type-${(
@@ -308,7 +320,7 @@ abstract class RgthreeInfoDialog extends RgthreeDialog {
         <li>
           <figure>${
             img.type === 'video'
-              ? `<video src="${img.url}" autoplay loop></video>`
+              ? `<video src="${img.url}" controls loop preload="metadata"${videoPlaybackAttributes}></video>`
               : `<img src="${img.url}" />`
             }
             <figcaption><!--
